@@ -69,9 +69,9 @@ func _create_room() -> void:
 	_create_box(self, "BackWall", Vector3(0, 2, -5), Vector3(10, 4, 0.25), wall_mat)
 	_create_box(self, "LeftWall", Vector3(-5, 2, 0), Vector3(0.25, 4, 10), wall_mat)
 	_create_box(self, "RightWall", Vector3(5, 2, 0), Vector3(0.25, 4, 10), wall_mat)
-	_create_box(self, "FrontWallLeft", Vector3(-3.7, 2, 5), Vector3(2.6, 4, 0.25), wall_mat)
-	_create_box(self, "FrontWallRight", Vector3(3.7, 2, 5), Vector3(2.6, 4, 0.25), wall_mat)
-	_create_box(self, "DoorHeader", Vector3(0, 3.65, 5), Vector3(5, 0.7, 0.25), wall_mat)
+	_create_box(self, "FrontWallLeft", Vector3(-2.875, 2, 5), Vector3(4.25, 4, 0.25), wall_mat)
+	_create_box(self, "FrontWallRight", Vector3(2.875, 2, 5), Vector3(4.25, 4, 0.25), wall_mat)
+	_create_box(self, "DoorHeader", Vector3(0, 3.5, 5), Vector3(1.5, 1.0, 0.25), wall_mat)
 	_create_box(self, "BaseboardBack", Vector3(0, 0.12, -4.82), Vector3(9.8, 0.24, 0.12), trim_mat)
 
 func _create_props() -> void:
