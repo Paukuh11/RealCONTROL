@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+const MESSAGE_DURATION: float = 4.0
+
 @export var walk_speed: float = 4.0
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
@@ -13,10 +15,19 @@ var mouse_captured: bool = true
 
 var prompt_label: Label
 var message_label: Label
+var message_time_left: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_create_hud()
+
+func _process(delta: float) -> void:
+	if message_time_left <= 0.0:
+		return
+
+	message_time_left -= delta
+	if message_time_left <= 0.0:
+		message_label.text = ""
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and mouse_captured:
@@ -85,7 +96,7 @@ func _update_interaction_prompt() -> void:
 			prompt_label.text = target.call("get_prompt")
 			return
 
-	prompt_label.text = "WASD: Move   |   Mouse: Look   |   E: Interact   |   ESC: Mouse"
+	prompt_label.text = ""
 
 func _try_interact() -> void:
 	if not interaction_ray.is_colliding():
@@ -94,3 +105,4 @@ func _try_interact() -> void:
 	var target := interaction_ray.get_collider()
 	if target and target.has_method("interact"):
 		message_label.text = str(target.call("interact"))
+		message_time_left = MESSAGE_DURATION
