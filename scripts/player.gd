@@ -86,23 +86,24 @@ func _create_hud() -> void:
 	message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	canvas.add_child(message_label)
 
+func _find_interactable() -> Interactable:
+	if not interaction_ray.is_colliding():
+		return null
+
+	return interaction_ray.get_collider() as Interactable
+
 func _update_interaction_prompt() -> void:
 	if not is_instance_valid(prompt_label):
 		return
 
-	if interaction_ray.is_colliding():
-		var target := interaction_ray.get_collider()
-		if target and target.has_method("get_prompt"):
-			prompt_label.text = target.call("get_prompt")
-			return
-
-	prompt_label.text = ""
+	var target := _find_interactable()
+	prompt_label.text = target.get_prompt() if target else ""
 
 func _try_interact() -> void:
-	if not interaction_ray.is_colliding():
-		return
+	var target := _find_interactable()
+	if target:
+		target.interact(self)
 
-	var target := interaction_ray.get_collider()
-	if target and target.has_method("interact"):
-		message_label.text = str(target.call("interact"))
-		message_time_left = MESSAGE_DURATION
+func show_message(text: String) -> void:
+	message_label.text = text
+	message_time_left = MESSAGE_DURATION
