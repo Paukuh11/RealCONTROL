@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://d2ahofmc2612o"]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" uid="uid://cusuxnrcdol0m" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/office.tscn" id="2"]
 
-[node name="Main" type="Node3D" unique_id=1379929879]
+[node name="Main" type="Node3D"]
 script = ExtResource("1")
+
+[node name="Office" parent="." instance=ExtResource("2")]

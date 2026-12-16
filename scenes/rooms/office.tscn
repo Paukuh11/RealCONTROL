@@ -1,0 +1,362 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="floor_mat"]
+albedo_color = Color(0.19, 0.2, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="wall_mat"]
+albedo_color = Color(0.28, 0.29, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="trim_mat"]
+albedo_color = Color(0.11, 0.12, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="desk_mat"]
+albedo_color = Color(0.22, 0.16, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="dark_mat"]
+albedo_color = Color(0.055, 0.07, 0.06, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="screen_mat"]
+albedo_color = Color(0.12, 0.32, 0.2, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="paper_mat"]
+albedo_color = Color(0.68, 0.65, 0.53, 1)
+roughness = 0.9
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.025, 0.03, 0.027, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.39, 0.32, 1)
+ambient_light_energy = 0.35
+
+[sub_resource type="BoxMesh" id="mesh_Floor"]
+size = Vector3(10, 0.3, 10)
+
+[sub_resource type="BoxShape3D" id="shape_Floor"]
+size = Vector3(10, 0.3, 10)
+
+[sub_resource type="BoxMesh" id="mesh_BackWall"]
+size = Vector3(10, 4, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_BackWall"]
+size = Vector3(10, 4, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_LeftWall"]
+size = Vector3(0.25, 4, 10)
+
+[sub_resource type="BoxShape3D" id="shape_LeftWall"]
+size = Vector3(0.25, 4, 10)
+
+[sub_resource type="BoxMesh" id="mesh_RightWall"]
+size = Vector3(0.25, 4, 10)
+
+[sub_resource type="BoxShape3D" id="shape_RightWall"]
+size = Vector3(0.25, 4, 10)
+
+[sub_resource type="BoxMesh" id="mesh_FrontWallLeft"]
+size = Vector3(4.25, 4, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_FrontWallLeft"]
+size = Vector3(4.25, 4, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_FrontWallRight"]
+size = Vector3(4.25, 4, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_FrontWallRight"]
+size = Vector3(4.25, 4, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_DoorHeader"]
+size = Vector3(1.5, 1.0, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_DoorHeader"]
+size = Vector3(1.5, 1.0, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_BaseboardBack"]
+size = Vector3(9.8, 0.24, 0.12)
+
+[sub_resource type="BoxShape3D" id="shape_BaseboardBack"]
+size = Vector3(9.8, 0.24, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_DeskTop"]
+size = Vector3(2.6, 0.16, 1.0)
+
+[sub_resource type="BoxShape3D" id="shape_DeskTop"]
+size = Vector3(2.6, 0.16, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_DeskLegLeft"]
+size = Vector3(0.12, 0.9, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_DeskLegLeft"]
+size = Vector3(0.12, 0.9, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_DeskLegRight"]
+size = Vector3(0.12, 0.9, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_DeskLegRight"]
+size = Vector3(0.12, 0.9, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_ComputerBase"]
+size = Vector3(0.75, 0.12, 0.45)
+
+[sub_resource type="BoxShape3D" id="shape_ComputerBase"]
+size = Vector3(0.75, 0.12, 0.45)
+
+[sub_resource type="BoxMesh" id="mesh_ComputerMonitor"]
+size = Vector3(0.95, 0.72, 0.28)
+
+[sub_resource type="BoxShape3D" id="shape_ComputerMonitor"]
+size = Vector3(0.95, 0.72, 0.28)
+
+[sub_resource type="BoxMesh" id="mesh_MonitorScreen"]
+size = Vector3(0.78, 0.53, 0.025)
+
+[sub_resource type="BoxShape3D" id="shape_MonitorScreen"]
+size = Vector3(0.78, 0.53, 0.025)
+
+[sub_resource type="BoxMesh" id="mesh_Keyboard"]
+size = Vector3(0.72, 0.06, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_Keyboard"]
+size = Vector3(0.72, 0.06, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_NotePaper"]
+size = Vector3(0.42, 0.025, 0.52)
+
+[sub_resource type="BoxShape3D" id="shape_NotePaper"]
+size = Vector3(0.42, 0.025, 0.52)
+
+[sub_resource type="BoxMesh" id="mesh_Door"]
+size = Vector3(1.5, 3.0, 0.12)
+
+[sub_resource type="BoxShape3D" id="shape_Door"]
+size = Vector3(1.5, 3.0, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_FilingCabinet"]
+size = Vector3(1.0, 1.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_FilingCabinet"]
+size = Vector3(1.0, 1.8, 0.8)
+
+[node name="Office" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.1, 0)
+light_color = Color(0.72, 0.82, 0.68, 1)
+light_energy = 1.1
+omni_range = 9.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+material_override = SubResource("floor_mat")
+mesh = SubResource("mesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("shape_Floor")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, -5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BackWall"]
+material_override = SubResource("wall_mat")
+mesh = SubResource("mesh_BackWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("shape_BackWall")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-5, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
+material_override = SubResource("wall_mat")
+mesh = SubResource("mesh_LeftWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("shape_LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(5, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
+material_override = SubResource("wall_mat")
+mesh = SubResource("mesh_RightWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("shape_RightWall")
+
+[node name="FrontWallLeft" type="StaticBody3D" parent="."]
+position = Vector3(-2.875, 2, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontWallLeft"]
+material_override = SubResource("wall_mat")
+mesh = SubResource("mesh_FrontWallLeft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWallLeft"]
+shape = SubResource("shape_FrontWallLeft")
+
+[node name="FrontWallRight" type="StaticBody3D" parent="."]
+position = Vector3(2.875, 2, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontWallRight"]
+material_override = SubResource("wall_mat")
+mesh = SubResource("mesh_FrontWallRight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWallRight"]
+shape = SubResource("shape_FrontWallRight")
+
+[node name="DoorHeader" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.5, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorHeader"]
+material_override = SubResource("wall_mat")
+mesh = SubResource("mesh_DoorHeader")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorHeader"]
+shape = SubResource("shape_DoorHeader")
+
+[node name="BaseboardBack" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.12, -4.82)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BaseboardBack"]
+material_override = SubResource("trim_mat")
+mesh = SubResource("mesh_BaseboardBack")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseboardBack"]
+shape = SubResource("shape_BaseboardBack")
+
+[node name="DeskTop" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.0, -2.0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DeskTop"]
+material_override = SubResource("desk_mat")
+mesh = SubResource("mesh_DeskTop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeskTop"]
+shape = SubResource("shape_DeskTop")
+
+[node name="DeskLegLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.1, 0.48, -2.0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DeskLegLeft"]
+material_override = SubResource("desk_mat")
+mesh = SubResource("mesh_DeskLegLeft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeskLegLeft"]
+shape = SubResource("shape_DeskLegLeft")
+
+[node name="DeskLegRight" type="StaticBody3D" parent="."]
+position = Vector3(1.1, 0.48, -2.0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DeskLegRight"]
+material_override = SubResource("desk_mat")
+mesh = SubResource("mesh_DeskLegRight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeskLegRight"]
+shape = SubResource("shape_DeskLegRight")
+
+[node name="ComputerBase" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.18, -2.15)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ComputerBase"]
+material_override = SubResource("dark_mat")
+mesh = SubResource("mesh_ComputerBase")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ComputerBase"]
+shape = SubResource("shape_ComputerBase")
+
+[node name="ComputerMonitor" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.62, -2.32)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ComputerMonitor"]
+material_override = SubResource("dark_mat")
+mesh = SubResource("mesh_ComputerMonitor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ComputerMonitor"]
+shape = SubResource("shape_ComputerMonitor")
+
+[node name="MonitorScreen" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.63, -2.165)
+script = ExtResource("1")
+prompt_text = "E - Use computer"
+response_text = "CONTINUITY PROJECT
+TERMINAL 01
+
+Welcome, employee.
+
+Your first assignment is waiting."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MonitorScreen"]
+material_override = SubResource("screen_mat")
+mesh = SubResource("mesh_MonitorScreen")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MonitorScreen"]
+shape = SubResource("shape_MonitorScreen")
+
+[node name="Keyboard" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.12, -1.72)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Keyboard"]
+material_override = SubResource("dark_mat")
+mesh = SubResource("mesh_Keyboard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Keyboard"]
+shape = SubResource("shape_Keyboard")
+
+[node name="NotePaper" type="StaticBody3D" parent="."]
+position = Vector3(-1.0, 1.105, -1.9)
+script = ExtResource("1")
+prompt_text = "E - Read note"
+response_text = "PERSONAL NOTE
+
+I don't remember applying for this position.
+
+Why is my name already on the desk?"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NotePaper"]
+material_override = SubResource("paper_mat")
+mesh = SubResource("mesh_NotePaper")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NotePaper"]
+shape = SubResource("shape_NotePaper")
+
+[node name="Door" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, 4.84)
+script = ExtResource("1")
+prompt_text = "E - Inspect door"
+response_text = "The door is locked.
+
+There is no handle on this side."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Door"]
+material_override = SubResource("desk_mat")
+mesh = SubResource("mesh_Door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door"]
+shape = SubResource("shape_Door")
+
+[node name="FilingCabinet" type="StaticBody3D" parent="."]
+position = Vector3(3.7, 0.9, -3.4)
+script = ExtResource("1")
+prompt_text = "E - Inspect cabinet"
+response_text = "A metal filing cabinet.
+
+The drawers are locked."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FilingCabinet"]
+material_override = SubResource("dark_mat")
+mesh = SubResource("mesh_FilingCabinet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FilingCabinet"]
+shape = SubResource("shape_FilingCabinet")
