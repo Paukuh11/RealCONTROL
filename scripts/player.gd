@@ -7,7 +7,6 @@ const MESSAGE_DURATION: float = 4.0
 @export var mouse_sensitivity: float = 0.002
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var mouse_captured: bool = true
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
@@ -30,14 +29,10 @@ func _process(delta: float) -> void:
 		message_label.text = ""
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and mouse_captured:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
-
-	if event.is_action_pressed("ui_cancel"):
-		mouse_captured = not mouse_captured
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if mouse_captured else Input.MOUSE_MODE_VISIBLE
 
 	if event.is_action_pressed("interact"):
 		_try_interact()
