@@ -15,6 +15,7 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var prompt_label: Label
 var message_label: Label
 var message_time_left: float = 0.0
+var input_locked: bool = false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -28,7 +29,19 @@ func _process(delta: float) -> void:
 	if message_time_left <= 0.0:
 		message_label.text = ""
 
+func set_input_locked(locked: bool) -> void:
+	input_locked = locked
+	if locked:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		prompt_label.text = ""
+		message_label.text = ""
+		message_time_left = 0.0
+
 func _unhandled_input(event: InputEvent) -> void:
+	if input_locked:
+		return
+
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -41,10 +54,12 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if not input_locked and Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 
-	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var input_vector := Vector2.ZERO
+	if not input_locked:
+		input_vector = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := (transform.basis * Vector3(input_vector.x, 0, input_vector.y)).normalized()
 
 	if direction:
@@ -92,7 +107,7 @@ func _update_interaction_prompt() -> void:
 		return
 
 	var target := _find_interactable()
-	prompt_label.text = target.get_prompt() if target else ""
+	prompt_label.text = target.get_prompt() if target and not input_locked else ""
 
 func _try_interact() -> void:
 	var target := _find_interactable()
