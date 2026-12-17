@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.19, 0.2, 0.17, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.28, 0.29, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_Floor"]
+size = Vector3(3.5, 0.3, 6.25)
+
+[sub_resource type="BoxShape3D" id="shape_Floor"]
+size = Vector3(3.5, 0.3, 6.25)
+
+[sub_resource type="BoxMesh" id="mesh_LeftWall"]
+size = Vector3(0.25, 4, 5.875)
+
+[sub_resource type="BoxShape3D" id="shape_LeftWall"]
+size = Vector3(0.25, 4, 5.875)
+
+[sub_resource type="BoxMesh" id="mesh_RightWall"]
+size = Vector3(0.25, 4, 5.875)
+
+[sub_resource type="BoxShape3D" id="shape_RightWall"]
+size = Vector3(0.25, 4, 5.875)
+
+[sub_resource type="BoxMesh" id="mesh_EndWall"]
+size = Vector3(3.5, 4, 0.25)
+
+[sub_resource type="BoxShape3D" id="shape_EndWall"]
+size = Vector3(3.5, 4, 0.25)
+
+[node name="Corridor" type="Node3D"]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.1, 8.5)
+light_color = Color(0.72, 0.82, 0.68, 1)
+light_energy = 1.0
+omni_range = 4.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, 8.125)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+material_override = SubResource("floor")
+mesh = SubResource("mesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("shape_Floor")
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-1.625, 2, 8.0625)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
+material_override = SubResource("wall")
+mesh = SubResource("mesh_LeftWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("shape_LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(1.625, 2, 8.0625)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
+material_override = SubResource("wall")
+mesh = SubResource("mesh_RightWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("shape_RightWall")
+
+[node name="EndWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 2, 11.125)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EndWall"]
+material_override = SubResource("wall")
+mesh = SubResource("mesh_EndWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndWall"]
+shape = SubResource("shape_EndWall")

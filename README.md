@@ -15,7 +15,6 @@ Ein minimaler Godot-4-Prototyp für das First-Person-Grundgerüst von CONTROL.
 ## Steuerung
 - WASD: Bewegen
 - Maus: Umschauen
-- Leertaste: Springen
 - E: Interagieren
 - ESC: Pause-Menü öffnen/schließen
 

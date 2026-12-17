@@ -1,15 +1,18 @@
-[gd_scene format=3 uid="uid://cmvxhm52ej5fb"]
+[gd_scene format=3 uid="uid://2f4sijoei0of"]
 
 [ext_resource type="Script" uid="uid://cusuxnrcdol0m" path="res://scripts/main.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/office.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/computer_terminal.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/corridor.tscn" id="5"]
 
-[node name="Main" type="Node3D" unique_id=450235327]
+[node name="Main" type="Node3D" unique_id=279858501]
 script = ExtResource("1")
 
-[node name="Office" parent="." unique_id=1638095436 instance=ExtResource("2")]
+[node name="Office" parent="." unique_id=1593102366 instance=ExtResource("2")]
 
-[node name="ComputerTerminal" parent="." unique_id=1032453730 instance=ExtResource("4")]
+[node name="Corridor" parent="." unique_id=394852458 instance=ExtResource("5")]
 
-[node name="PauseMenu" parent="." unique_id=291325228 instance=ExtResource("3")]
+[node name="ComputerTerminal" parent="." unique_id=794707053 instance=ExtResource("4")]
+
+[node name="PauseMenu" parent="." unique_id=1814190676 instance=ExtResource("3")]

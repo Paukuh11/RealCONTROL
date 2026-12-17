@@ -175,7 +175,7 @@ position = Vector3(0, 1.08, -2.15)
 position = Vector3(-1, 1.08, -1.9)
 
 [node name="OfficeDoor" parent="." instance=ExtResource("office_door")]
-position = Vector3(0, 0, 4.84)
+position = Vector3(-0.75, 0, 4.84)
 
 [node name="FilingCabinet" parent="." instance=ExtResource("filing_cabinet")]
 position = Vector3(3.7, 0, -3.4)

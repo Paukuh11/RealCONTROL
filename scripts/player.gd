@@ -3,7 +3,6 @@ extends CharacterBody3D
 const MESSAGE_DURATION: float = 4.0
 
 @export var walk_speed: float = 4.0
-@export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -53,9 +52,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
-
-	if not input_locked and Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
 
 	var input_vector := Vector2.ZERO
 	if not input_locked:

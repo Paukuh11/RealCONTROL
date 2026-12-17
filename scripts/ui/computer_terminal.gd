@@ -2,9 +2,9 @@ extends CanvasLayer
 
 # To add a view: add an entry here and list its id in the "items" of a parent view.
 const PAGES: Dictionary = {
-	"main": {"title": "TERMINAL 01", "text": "SYSTEM READY.", "items": ["status", "messages", "files"]},
+	"main": {"title": "TERMINAL 01", "text": "SYSTEM READY.", "items": ["status", "messages", "files", "tasks"]},
 	"status": {"title": "SYSTEM STATUS", "text": "TERMINAL: ONLINE\nCONNECTION: ACTIVE\nUSER: 0274\nACCESS LEVEL: 01\n\nSYSTEM TIME: 08:42:17\nLAST SYNC: 08:42:17\n\nALL SYSTEMS OPERATIONAL.", "items": []},
-	"messages": {"title": "MESSAGES", "text": "INBOX", "items": ["message_staff_meeting", "message_inspection"]},
+	"messages": {"title": "MESSAGES", "text": "INBOX", "items": ["message_assignment", "message_staff_meeting", "message_inspection"]},
 	"message_staff_meeting": {
 		"title": "MESSAGE",
 		"from": "Office Administration",
@@ -21,6 +21,18 @@ const PAGES: Dictionary = {
 		"text": "Hello,\n\nWe will check all office computers on Thursday between 13:00 and 16:00.\nPlease save your work and close open programs before 13:00.\n\nThank you,\nIT Department",
 		"items": [],
 	},
+	"message_assignment": {
+		"title": "MESSAGE",
+		"from": "Office Administration",
+		"subject": "First Assignment",
+		"date": "Monday, 08:30",
+		"text": "Good morning,\n\nPlease send us your confirmation of the weekly staff meeting time today.\nYou will find the assignment under TASKS.\nThe weekly schedule is available under FILES.\n\nThank you,\nOffice Administration",
+		"items": [],
+	},
+	"tasks": {"title": "TASKS", "text": "ASSIGNMENT: CONFIRM STAFF MEETING\n\nCheck WEEKLY_SCHEDULE.txt under FILES.\nThen select the meeting time and press ENTER.", "items": ["answer_thursday", "answer_friday", "answer_friday_late"]},
+	"answer_thursday": {"title": "THURSDAY 09:00", "correct": false, "items": []},
+	"answer_friday": {"title": "FRIDAY 09:00", "correct": true, "items": []},
+	"answer_friday_late": {"title": "FRIDAY 10:00", "correct": false, "items": []},
 	"files": {"title": "FILES", "text": "DIRECTORY", "items": ["file_welcome", "file_office_rules", "file_schedule", "file_equipment"]},
 	"file_welcome": {
 		"title": "WELCOME.txt",
@@ -56,6 +68,9 @@ var _selection: int = 0
 var _history: Array[Dictionary] = []
 # Not cleared in open(), so the read status lasts for the whole game session.
 var _read_messages: Dictionary = {}
+# Task progress also lasts for the whole game session.
+var _task_done: bool = false
+var _task_failed: bool = false
 
 func open(player: Node) -> void:
 	if visible or get_tree().paused:
@@ -66,6 +81,7 @@ func open(player: Node) -> void:
 	_page_id = "main"
 	_selection = 0
 	_history.clear()
+	_task_failed = false
 	_render()
 	visible = true
 
@@ -110,7 +126,7 @@ func _exit_tree() -> void:
 	close()
 
 func _move_selection(step: int) -> void:
-	var items: Array = PAGES[_page_id]["items"]
+	var items: Array = _items()
 	if items.is_empty():
 		return
 
@@ -118,8 +134,12 @@ func _move_selection(step: int) -> void:
 	_render()
 
 func _open_selected() -> void:
-	var items: Array = PAGES[_page_id]["items"]
+	var items: Array = _items()
 	if items.is_empty():
+		return
+
+	if PAGES[items[_selection]].has("correct"):
+		_submit_answer(PAGES[items[_selection]]["correct"])
 		return
 
 	_history.append({"page_id": _page_id, "selection": _selection})
@@ -133,6 +153,7 @@ func _go_back() -> void:
 	if _history.is_empty():
 		return
 
+	_task_failed = false
 	var previous: Dictionary = _history.pop_back()
 	_page_id = previous["page_id"]
 	_selection = previous["selection"]
@@ -140,14 +161,14 @@ func _go_back() -> void:
 
 func _render() -> void:
 	var page: Dictionary = PAGES[_page_id]
-	var items: Array = page["items"]
+	var items: Array = _items()
 	var lines: PackedStringArray = [page["title"], ""]
 	if page.has("from"):
 		lines.append("FROM: %s" % page["from"])
 		lines.append("SUBJECT: %s" % page["subject"])
 		lines.append("DATE: %s" % page["date"])
 		lines.append("")
-	lines.append(page["text"])
+	lines.append(_page_text())
 	lines.append("")
 
 	for index in items.size():
@@ -176,3 +197,24 @@ func _item_label(page_id: String) -> String:
 
 	var status: String = "READ" if _read_messages.has(page_id) else "UNREAD"
 	return "%-8s %s - %s" % [status, page["from"], page["subject"]]
+
+func _items() -> Array:
+	if _page_id == "tasks" and _task_done:
+		return []
+	return PAGES[_page_id]["items"]
+
+func _submit_answer(correct: bool) -> void:
+	_task_done = correct
+	_task_failed = not correct
+	if correct:
+		_selection = 0
+	_render()
+
+func _page_text() -> String:
+	if _page_id != "tasks":
+		return PAGES[_page_id]["text"]
+	if _task_done:
+		return "ASSIGNMENT COMPLETED\n\nThank you. The meeting time has been confirmed.\nEmployee: 0274\n\nPrevious confirmation on file: 08:42."
+	if _task_failed:
+		return PAGES[_page_id]["text"] + "\n\nNOT CONFIRMED. Please check the schedule."
+	return PAGES[_page_id]["text"]
