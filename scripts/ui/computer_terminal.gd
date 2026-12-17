@@ -13,7 +13,13 @@ const PAGES: Dictionary = {
 		"text": "Good morning,\n\nThis is a reminder that the weekly staff meeting will take place on Friday at 09:00.\nPlease make sure to arrive on time.\n\nBest regards,\nOffice Administration",
 		"items": [],
 	},
-	"files": {"title": "FILES", "text": "NO FILES.", "items": []},
+	"files": {"title": "FILES", "text": "DIRECTORY", "items": ["file_welcome"]},
+	"file_welcome": {
+		"title": "WELCOME.txt",
+		"type": "TEXT FILE",
+		"text": "WELCOME TO THE OFFICE\n\nWelcome to the company.\nWe are pleased to have you as part of our team.\n\nPlease remember to:\n* Arrive on time.\n* Keep your workspace organized.\n* Follow internal procedures.\n* Contact Office Administration if you need assistance.\n\nWe wish you a productive working experience.\nOffice Administration",
+		"items": [],
+	},
 }
 
 @onready var screen: RichTextLabel = $Background/Screen
@@ -137,6 +143,8 @@ func _render() -> void:
 
 func _item_label(page_id: String) -> String:
 	var page: Dictionary = PAGES[page_id]
+	if page.has("type"):
+		return "%-16s %s" % [page["title"], page["type"]]
 	if not page.has("from"):
 		return page["title"]
 
