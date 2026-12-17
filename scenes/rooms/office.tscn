@@ -1,8 +1,8 @@
-[gd_scene load_steps=48 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/interactables/terminal_interactable.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/props/office_phone.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/office_computer.tscn" id="4"]
 
 [sub_resource type="StandardMaterial3D" id="floor_mat"]
 albedo_color = Color(0.19, 0.2, 0.17, 1)
@@ -23,10 +23,6 @@ roughness = 0.9
 [sub_resource type="StandardMaterial3D" id="dark_mat"]
 albedo_color = Color(0.055, 0.07, 0.06, 1)
 roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="screen_mat"]
-albedo_color = Color(0.12, 0.32, 0.2, 1)
-roughness = 0.35
 
 [sub_resource type="StandardMaterial3D" id="paper_mat"]
 albedo_color = Color(0.68, 0.65, 0.53, 1)
@@ -104,30 +100,6 @@ size = Vector3(0.12, 0.9, 0.8)
 
 [sub_resource type="BoxShape3D" id="shape_DeskLegRight"]
 size = Vector3(0.12, 0.9, 0.8)
-
-[sub_resource type="BoxMesh" id="mesh_ComputerBase"]
-size = Vector3(0.75, 0.12, 0.45)
-
-[sub_resource type="BoxShape3D" id="shape_ComputerBase"]
-size = Vector3(0.75, 0.12, 0.45)
-
-[sub_resource type="BoxMesh" id="mesh_ComputerMonitor"]
-size = Vector3(0.95, 0.72, 0.28)
-
-[sub_resource type="BoxShape3D" id="shape_ComputerMonitor"]
-size = Vector3(0.95, 0.72, 0.28)
-
-[sub_resource type="BoxMesh" id="mesh_MonitorScreen"]
-size = Vector3(0.78, 0.53, 0.025)
-
-[sub_resource type="BoxShape3D" id="shape_MonitorScreen"]
-size = Vector3(0.78, 0.53, 0.025)
-
-[sub_resource type="BoxMesh" id="mesh_Keyboard"]
-size = Vector3(0.72, 0.06, 0.25)
-
-[sub_resource type="BoxShape3D" id="shape_Keyboard"]
-size = Vector3(0.72, 0.06, 0.25)
 
 [sub_resource type="BoxMesh" id="mesh_NotePaper"]
 size = Vector3(0.42, 0.025, 0.52)
@@ -268,53 +240,8 @@ mesh = SubResource("mesh_DeskLegRight")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DeskLegRight"]
 shape = SubResource("shape_DeskLegRight")
 
-[node name="ComputerBase" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.18, -2.15)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ComputerBase"]
-material_override = SubResource("dark_mat")
-mesh = SubResource("mesh_ComputerBase")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ComputerBase"]
-shape = SubResource("shape_ComputerBase")
-
-[node name="ComputerMonitor" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.62, -2.32)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ComputerMonitor"]
-material_override = SubResource("dark_mat")
-mesh = SubResource("mesh_ComputerMonitor")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ComputerMonitor"]
-shape = SubResource("shape_ComputerMonitor")
-
-[node name="MonitorScreen" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.63, -2.165)
-script = ExtResource("2")
-prompt_text = "E - Use computer"
-response_text = "CONTINUITY PROJECT
-TERMINAL 01
-
-Welcome, employee.
-
-Your first assignment is waiting."
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MonitorScreen"]
-material_override = SubResource("screen_mat")
-mesh = SubResource("mesh_MonitorScreen")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MonitorScreen"]
-shape = SubResource("shape_MonitorScreen")
-
-[node name="Keyboard" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.12, -1.72)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Keyboard"]
-material_override = SubResource("dark_mat")
-mesh = SubResource("mesh_Keyboard")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Keyboard"]
-shape = SubResource("shape_Keyboard")
+[node name="OfficeComputer" parent="." instance=ExtResource("4")]
+position = Vector3(0, 1.08, -2.15)
 
 [node name="NotePaper" type="StaticBody3D" parent="."]
 position = Vector3(-1.0, 1.105, -1.9)
