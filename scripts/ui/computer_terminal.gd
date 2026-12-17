@@ -3,8 +3,8 @@ extends CanvasLayer
 # To add a view: add an entry here and list its id in the "items" of a parent view.
 const PAGES: Dictionary = {
 	"main": {"title": "TERMINAL 01", "text": "SYSTEM READY.", "items": ["status", "messages", "files"]},
-	"status": {"title": "SYSTEM STATUS", "text": "TERMINAL: ONLINE\nCONNECTION: ACTIVE\nUSER: UNKNOWN\nACCESS LEVEL: 01\n\nSYSTEM TIME: 08:42:17\nLAST SYNC: 08:42:17\n\nALL SYSTEMS OPERATIONAL.", "items": []},
-	"messages": {"title": "MESSAGES", "text": "INBOX", "items": ["message_staff_meeting"]},
+	"status": {"title": "SYSTEM STATUS", "text": "TERMINAL: ONLINE\nCONNECTION: ACTIVE\nUSER: 0274\nACCESS LEVEL: 01\n\nSYSTEM TIME: 08:42:17\nLAST SYNC: 08:42:17\n\nALL SYSTEMS OPERATIONAL.", "items": []},
+	"messages": {"title": "MESSAGES", "text": "INBOX", "items": ["message_staff_meeting", "message_inspection"]},
 	"message_staff_meeting": {
 		"title": "MESSAGE",
 		"from": "Office Administration",
@@ -13,11 +13,37 @@ const PAGES: Dictionary = {
 		"text": "Good morning,\n\nThis is a reminder that the weekly staff meeting will take place on Friday at 09:00.\nPlease make sure to arrive on time.\n\nBest regards,\nOffice Administration",
 		"items": [],
 	},
-	"files": {"title": "FILES", "text": "DIRECTORY", "items": ["file_welcome"]},
+	"message_inspection": {
+		"title": "MESSAGE",
+		"from": "IT Department",
+		"subject": "Equipment Inspection",
+		"date": "Tuesday, 10:30",
+		"text": "Hello,\n\nWe will check all office computers on Thursday between 13:00 and 16:00.\nPlease save your work and close open programs before 13:00.\n\nThank you,\nIT Department",
+		"items": [],
+	},
+	"files": {"title": "FILES", "text": "DIRECTORY", "items": ["file_welcome", "file_office_rules", "file_schedule", "file_equipment"]},
 	"file_welcome": {
 		"title": "WELCOME.txt",
 		"type": "TEXT FILE",
 		"text": "WELCOME TO THE OFFICE\n\nWelcome to the company.\nWe are pleased to have you as part of our team.\n\nPlease remember to:\n* Arrive on time.\n* Keep your workspace organized.\n* Follow internal procedures.\n* Contact Office Administration if you need assistance.\n\nWe wish you a productive working experience.\nOffice Administration",
+		"items": [],
+	},
+	"file_office_rules": {
+		"title": "OFFICE_RULES.txt",
+		"type": "TEXT FILE",
+		"text": "OFFICE RULES\n\n* Record your working hours daily.\n* Report absences before 09:00.\n* Lock your computer when leaving your desk.\n* Keep confidential documents out of sight.\n* Leave shared rooms clean.",
+		"items": [],
+	},
+	"file_schedule": {
+		"title": "WEEKLY_SCHEDULE.txt",
+		"type": "TEXT FILE",
+		"text": "WEEKLY SCHEDULE\n\nMonday - Thursday    08:00 - 17:00\nFriday               08:00 - 15:00\nLunch break          12:00 - 12:45\n\nFriday, 09:00        Weekly staff meeting",
+		"items": [],
+	},
+	"file_equipment": {
+		"title": "EQUIPMENT.txt",
+		"type": "TEXT FILE",
+		"text": "OFFICE EQUIPMENT\n\n* Computer: Shut down at the end of the day.\n* Keyboard: Keep food and drinks away.\n* Printer: Refill paper when the tray is empty.\n* Telephone: Note missed calls.\n\nReport defects to the IT Department.",
 		"items": [],
 	},
 }
@@ -144,7 +170,7 @@ func _render() -> void:
 func _item_label(page_id: String) -> String:
 	var page: Dictionary = PAGES[page_id]
 	if page.has("type"):
-		return "%-16s %s" % [page["title"], page["type"]]
+		return "%-22s %s" % [page["title"], page["type"]]
 	if not page.has("from"):
 		return page["title"]
 
