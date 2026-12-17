@@ -1,7 +1,8 @@
-[gd_scene load_steps=47 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/interactables/terminal_interactable.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/office_phone.tscn" id="3"]
 
 [sub_resource type="StandardMaterial3D" id="floor_mat"]
 albedo_color = Color(0.19, 0.2, 0.17, 1)
@@ -361,3 +362,6 @@ mesh = SubResource("mesh_FilingCabinet")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FilingCabinet"]
 shape = SubResource("shape_FilingCabinet")
+
+[node name="OfficePhone" parent="." instance=ExtResource("3")]
+position = Vector3(0.85, 1.08, -1.85)
