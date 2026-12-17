@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.68, 0.65, 0.53, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_sheet"]
+size = Vector3(0.3, 0.006, 0.4)
+
+[sub_resource type="BoxShape3D" id="shape_sheet"]
+size = Vector3(0.3, 0.02, 0.4)
+
+[node name="OfficeDocument" type="StaticBody3D"]
+script = ExtResource("1")
+prompt_text = "E - Read document"
+response_text = "STAFF INFORMATION
+
+Monday to Thursday: 08:00 - 17:00
+Friday: 08:00 - 16:00
+
+Weekly staff meeting: Friday, 09:00.
+Please confirm your attendance at your terminal."
+message_duration = 12.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.01, 0)
+shape = SubResource("shape_sheet")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="SheetMesh" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.003, 0)
+material_override = SubResource("paper")
+mesh = SubResource("mesh_sheet")

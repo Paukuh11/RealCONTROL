@@ -21,6 +21,14 @@ const PAGES: Dictionary = {
 		"text": "Hello,\n\nWe will check all office computers on Thursday between 13:00 and 16:00.\nPlease save your work and close open programs before 13:00.\n\nThank you,\nIT Department",
 		"items": [],
 	},
+	"message_confirmation": {
+		"title": "MESSAGE",
+		"from": "Office Administration",
+		"subject": "Meeting Confirmation",
+		"date": "Monday, 08:42",
+		"text": "Good morning,\n\nThank you for your confirmation, received at 08:42.\nThe weekly staff meeting takes place on Friday at 09:00.\n\nBest regards,\nOffice Administration",
+		"items": [],
+	},
 	"message_assignment": {
 		"title": "MESSAGE",
 		"from": "Office Administration",
@@ -201,6 +209,9 @@ func _item_label(page_id: String) -> String:
 func _items() -> Array:
 	if _page_id == "tasks" and _task_done:
 		return []
+	if _page_id == "messages" and _task_done:
+		# Arrives once the first assignment is completed.
+		return ["message_confirmation"] + PAGES[_page_id]["items"]
 	return PAGES[_page_id]["items"]
 
 func _submit_answer(correct: bool) -> void:

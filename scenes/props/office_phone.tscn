@@ -41,8 +41,11 @@ size = Vector3(0.32, 0.17, 0.26)
 [node name="OfficePhone" type="StaticBody3D"]
 script = ExtResource("1")
 prompt_text = "E - Check telephone"
-response_text = "TELEPHONE
-NO MISSED CALLS."
+response_text = "TELEPHONE - INTERNAL NOTICE
+
+The staff kitchen will be cleaned on Wednesday.
+Please remove personal items by 17:00."
+message_duration = 8.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.085, 0)

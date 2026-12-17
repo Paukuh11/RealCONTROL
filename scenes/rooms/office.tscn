@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/props/office_phone.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/props/office_computer.tscn" id="4"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/note_paper.tscn" id="note_paper"]
 [ext_resource type="PackedScene" path="res://scenes/props/office_door.tscn" id="office_door"]
 [ext_resource type="PackedScene" path="res://scenes/props/filing_cabinet.tscn" id="filing_cabinet"]
+[ext_resource type="PackedScene" path="res://scenes/props/office_document.tscn" id="office_document"]
 
 [sub_resource type="StandardMaterial3D" id="floor_mat"]
 albedo_color = Color(0.19, 0.2, 0.17, 1)
@@ -182,3 +183,6 @@ position = Vector3(3.7, 0, -3.4)
 
 [node name="OfficePhone" parent="." instance=ExtResource("3")]
 position = Vector3(0.85, 1.08, -1.85)
+
+[node name="OfficeDocument" parent="." instance=ExtResource("office_document")]
+position = Vector3(-0.57, 1.08, -1.72)

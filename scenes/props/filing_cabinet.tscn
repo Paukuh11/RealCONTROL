@@ -14,7 +14,8 @@ script = ExtResource("1")
 prompt_text = "E - Inspect cabinet"
 response_text = "A metal filing cabinet.
 
-The drawers are locked."
+The drawers are locked.
+One drawer is labelled 0274."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.9, 0)

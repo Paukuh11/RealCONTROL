@@ -110,6 +110,6 @@ func _try_interact() -> void:
 	if target:
 		target.interact(self)
 
-func show_message(text: String) -> void:
+func show_message(text: String, duration: float = MESSAGE_DURATION) -> void:
 	message_label.text = text
-	message_time_left = MESSAGE_DURATION
+	message_time_left = duration
