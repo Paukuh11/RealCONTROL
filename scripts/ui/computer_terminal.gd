@@ -4,7 +4,15 @@ extends CanvasLayer
 const PAGES: Dictionary = {
 	"main": {"title": "TERMINAL 01", "text": "SYSTEM READY.", "items": ["status", "messages", "files"]},
 	"status": {"title": "SYSTEM STATUS", "text": "TERMINAL: ONLINE\nCONNECTION: ACTIVE\nUSER: UNKNOWN\nACCESS LEVEL: 01\n\nSYSTEM TIME: 08:42:17\nLAST SYNC: 08:42:17\n\nALL SYSTEMS OPERATIONAL.", "items": []},
-	"messages": {"title": "MESSAGES", "text": "NO MESSAGES.", "items": []},
+	"messages": {"title": "MESSAGES", "text": "INBOX", "items": ["message_staff_meeting"]},
+	"message_staff_meeting": {
+		"title": "MESSAGE",
+		"from": "Office Administration",
+		"subject": "Weekly Staff Meeting",
+		"date": "Monday, 08:15",
+		"text": "Good morning,\n\nThis is a reminder that the weekly staff meeting will take place on Friday at 09:00.\nPlease make sure to arrive on time.\n\nBest regards,\nOffice Administration",
+		"items": [],
+	},
 	"files": {"title": "FILES", "text": "NO FILES.", "items": []},
 }
 
@@ -14,6 +22,8 @@ var _player: Node
 var _page_id: String = "main"
 var _selection: int = 0
 var _history: Array[Dictionary] = []
+# Not cleared in open(), so the read status lasts for the whole game session.
+var _read_messages: Dictionary = {}
 
 func open(player: Node) -> void:
 	if visible or get_tree().paused:
@@ -83,6 +93,8 @@ func _open_selected() -> void:
 	_history.append({"page_id": _page_id, "selection": _selection})
 	_page_id = items[_selection]
 	_selection = 0
+	if PAGES[_page_id].has("from"):
+		_read_messages[_page_id] = true
 	_render()
 
 func _go_back() -> void:
@@ -97,10 +109,17 @@ func _go_back() -> void:
 func _render() -> void:
 	var page: Dictionary = PAGES[_page_id]
 	var items: Array = page["items"]
-	var lines: PackedStringArray = [page["title"], "", page["text"], ""]
+	var lines: PackedStringArray = [page["title"], ""]
+	if page.has("from"):
+		lines.append("FROM: %s" % page["from"])
+		lines.append("SUBJECT: %s" % page["subject"])
+		lines.append("DATE: %s" % page["date"])
+		lines.append("")
+	lines.append(page["text"])
+	lines.append("")
 
 	for index in items.size():
-		var title: String = PAGES[items[index]]["title"]
+		var title: String = _item_label(items[index])
 		if index == _selection:
 			lines.append("[bgcolor=#33e659][color=#000000]> %s [/color][/bgcolor]" % title)
 		else:
@@ -115,3 +134,11 @@ func _render() -> void:
 	lines.append("[lb]ESC] CLOSE")
 
 	screen.text = "\n".join(lines)
+
+func _item_label(page_id: String) -> String:
+	var page: Dictionary = PAGES[page_id]
+	if not page.has("from"):
+		return page["title"]
+
+	var status: String = "READ" if _read_messages.has(page_id) else "UNREAD"
+	return "%-8s %s - %s" % [status, page["from"], page["subject"]]
