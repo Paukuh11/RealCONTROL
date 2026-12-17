@@ -16,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0, 0, 0, 1)
 
-[node name="Screen" type="Label" parent="Background"]
+[node name="Screen" type="RichTextLabel" parent="Background"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,12 +24,7 @@ offset_left = 64.0
 offset_top = 48.0
 offset_right = -64.0
 offset_bottom = -48.0
-theme_override_colors/font_color = Color(0.2, 0.9, 0.35, 1)
-theme_override_fonts/font = SubResource("monospace")
-theme_override_font_sizes/font_size = 24
-text = "TERMINAL 01
-
-SYSTEM READY.
-
-
-[ESC] CLOSE"
+theme_override_colors/default_color = Color(0.2, 0.9, 0.35, 1)
+theme_override_fonts/normal_font = SubResource("monospace")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
