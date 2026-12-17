@@ -3,7 +3,7 @@ extends CanvasLayer
 # To add a view: add an entry here and list its id in the "items" of a parent view.
 const PAGES: Dictionary = {
 	"main": {"title": "TERMINAL 01", "text": "SYSTEM READY.", "items": ["status", "messages", "files"]},
-	"status": {"title": "SYSTEM STATUS", "text": "NO STATUS DATA.", "items": []},
+	"status": {"title": "SYSTEM STATUS", "text": "TERMINAL: ONLINE\nCONNECTION: ACTIVE\nUSER: UNKNOWN\nACCESS LEVEL: 01\n\nSYSTEM TIME: 08:42:17\nLAST SYNC: 08:42:17\n\nALL SYSTEMS OPERATIONAL.", "items": []},
 	"messages": {"title": "MESSAGES", "text": "NO MESSAGES.", "items": []},
 	"files": {"title": "FILES", "text": "NO FILES.", "items": []},
 }
