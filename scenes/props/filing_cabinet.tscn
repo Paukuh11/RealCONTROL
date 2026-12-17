@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="1"]
+[ext_resource type="Material" path="res://materials/office_dark.tres" id="mat"]
+
+[sub_resource type="BoxMesh" id="mesh_FilingCabinet"]
+size = Vector3(1.0, 1.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="shape_FilingCabinet"]
+size = Vector3(1.0, 1.8, 0.8)
+
+[node name="FilingCabinet" type="StaticBody3D"]
+script = ExtResource("1")
+prompt_text = "E - Inspect cabinet"
+response_text = "A metal filing cabinet.
+
+The drawers are locked."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("shape_FilingCabinet")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="Node3D" parent="Model"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Model/Body"]
+position = Vector3(0, 0.9, 0)
+material_override = ExtResource("mat")
+mesh = SubResource("mesh_FilingCabinet")

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="paper_mat"]
+albedo_color = Color(0.68, 0.65, 0.53, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_NotePaper"]
+size = Vector3(0.42, 0.025, 0.52)
+
+[sub_resource type="BoxShape3D" id="shape_NotePaper"]
+size = Vector3(0.42, 0.025, 0.52)
+
+[node name="NotePaper" type="StaticBody3D"]
+script = ExtResource("1")
+prompt_text = "E - Read note"
+response_text = "PERSONAL NOTE
+
+I don't remember applying for this position.
+
+Why is my name already on the desk?"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.025, 0)
+shape = SubResource("shape_NotePaper")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Paper" type="Node3D" parent="Model"]
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Model/Paper"]
+position = Vector3(0, 0.025, 0)
+material_override = SubResource("paper_mat")
+mesh = SubResource("mesh_NotePaper")

@@ -50,206 +50,214 @@ shape = SubResource("shape")
 
 [node name="Model" type="Node3D" parent="."]
 
-[node name="Base" type="MeshInstance3D" parent="Model"]
+[node name="Body" type="Node3D" parent="Model"]
+
+[node name="Handset" type="Node3D" parent="Model"]
+
+[node name="Keypad" type="Node3D" parent="Model"]
+
+[node name="Cable" type="Node3D" parent="Model"]
+
+[node name="Base" type="MeshInstance3D" parent="Model/Body"]
 position = Vector3(0, 0.03, 0)
 material_override = SubResource("red")
 mesh = SubResource("base")
 
-[node name="Cradle" type="MeshInstance3D" parent="Model"]
+[node name="Cradle" type="MeshInstance3D" parent="Model/Body"]
 position = Vector3(0, 0.08, -0.08)
 material_override = SubResource("red")
 mesh = SubResource("cradle")
 
-[node name="Earpiece" type="MeshInstance3D" parent="Model"]
+[node name="Earpiece" type="MeshInstance3D" parent="Model/Handset"]
 position = Vector3(-0.12, 0.125, -0.08)
 material_override = SubResource("red")
 mesh = SubResource("cup")
 
-[node name="Mouthpiece" type="MeshInstance3D" parent="Model"]
+[node name="Mouthpiece" type="MeshInstance3D" parent="Model/Handset"]
 position = Vector3(0.12, 0.125, -0.08)
 material_override = SubResource("red")
 mesh = SubResource("cup")
 
-[node name="Handle" type="MeshInstance3D" parent="Model"]
+[node name="Handle" type="MeshInstance3D" parent="Model/Handset"]
 position = Vector3(0, 0.155, -0.08)
 material_override = SubResource("red")
 mesh = SubResource("handle")
 
-[node name="Key1" type="MeshInstance3D" parent="Model"]
+[node name="Key1" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(-0.045, 0.066, 0)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key2" type="MeshInstance3D" parent="Model"]
+[node name="Key2" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0, 0.066, 0)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key3" type="MeshInstance3D" parent="Model"]
+[node name="Key3" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0.045, 0.066, 0)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key4" type="MeshInstance3D" parent="Model"]
+[node name="Key4" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(-0.045, 0.066, 0.033)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key5" type="MeshInstance3D" parent="Model"]
+[node name="Key5" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0, 0.066, 0.033)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key6" type="MeshInstance3D" parent="Model"]
+[node name="Key6" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0.045, 0.066, 0.033)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key7" type="MeshInstance3D" parent="Model"]
+[node name="Key7" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(-0.045, 0.066, 0.066)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key8" type="MeshInstance3D" parent="Model"]
+[node name="Key8" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0, 0.066, 0.066)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key9" type="MeshInstance3D" parent="Model"]
+[node name="Key9" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0.045, 0.066, 0.066)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key10" type="MeshInstance3D" parent="Model"]
+[node name="Key10" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(-0.045, 0.066, 0.099)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key11" type="MeshInstance3D" parent="Model"]
+[node name="Key11" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0, 0.066, 0.099)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Key12" type="MeshInstance3D" parent="Model"]
+[node name="Key12" type="MeshInstance3D" parent="Model/Keypad"]
 position = Vector3(0.045, 0.066, 0.099)
 material_override = SubResource("anthracite")
 mesh = SubResource("key")
 
-[node name="Cable1" type="MeshInstance3D" parent="Model"]
+[node name="Cable1" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.16, 0.025, 0.07)
 rotation = Vector3(1.8903, -2.1996, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable2" type="MeshInstance3D" parent="Model"]
+[node name="Cable2" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.171, 0.0208, 0.0616)
 rotation = Vector3(1.8422, -2.2488, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable3" type="MeshInstance3D" parent="Model"]
+[node name="Cable3" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1808, 0.0176, 0.0533)
 rotation = Vector3(1.7843, -2.3056, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable4" type="MeshInstance3D" parent="Model"]
+[node name="Cable4" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1894, 0.0154, 0.045)
 rotation = Vector3(1.7143, -2.3715, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable5" type="MeshInstance3D" parent="Model"]
+[node name="Cable5" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1968, 0.0143, 0.0368)
 rotation = Vector3(1.6305, -2.4482, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable6" type="MeshInstance3D" parent="Model"]
+[node name="Cable6" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.203, 0.0141, 0.0286)
 rotation = Vector3(1.5316, -2.5373, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable7" type="MeshInstance3D" parent="Model"]
+[node name="Cable7" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.208, 0.015, 0.0205)
 rotation = Vector3(1.4188, -2.6403, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable8" type="MeshInstance3D" parent="Model"]
+[node name="Cable8" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2119, 0.017, 0.0124)
 rotation = Vector3(1.2965, -2.7581, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable9" type="MeshInstance3D" parent="Model"]
+[node name="Cable9" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2145, 0.0199, 0.0044)
 rotation = Vector3(1.1729, -2.8901, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable10" type="MeshInstance3D" parent="Model"]
+[node name="Cable10" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.216, 0.0239, -0.0035)
 rotation = Vector3(1.0579, -3.0336, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable11" type="MeshInstance3D" parent="Model"]
+[node name="Cable11" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2162, 0.0289, -0.0114)
 rotation = Vector3(0.96, 3.0994, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable12" type="MeshInstance3D" parent="Model"]
+[node name="Cable12" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2153, 0.0349, -0.0193)
 rotation = Vector3(0.8831, 2.949, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable13" type="MeshInstance3D" parent="Model"]
+[node name="Cable13" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2132, 0.042, -0.0271)
 rotation = Vector3(0.8269, 2.8049, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable14" type="MeshInstance3D" parent="Model"]
+[node name="Cable14" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2099, 0.05, -0.0348)
 rotation = Vector3(0.7882, 2.6722, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable15" type="MeshInstance3D" parent="Model"]
+[node name="Cable15" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.2054, 0.0591, -0.0425)
 rotation = Vector3(0.7629, 2.5536, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable16" type="MeshInstance3D" parent="Model"]
+[node name="Cable16" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1997, 0.0693, -0.0501)
 rotation = Vector3(0.7473, 2.4497, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable17" type="MeshInstance3D" parent="Model"]
+[node name="Cable17" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1928, 0.0804, -0.0576)
 rotation = Vector3(0.7385, 2.3599, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable18" type="MeshInstance3D" parent="Model"]
+[node name="Cable18" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1847, 0.0926, -0.0652)
 rotation = Vector3(0.7342, 2.2826, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable19" type="MeshInstance3D" parent="Model"]
+[node name="Cable19" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.1755, 0.1058, -0.0726)
 rotation = Vector3(0.7329, 2.2161, 0)
 material_override = SubResource("black")
 mesh = SubResource("coil")
 
-[node name="Cable20" type="MeshInstance3D" parent="Model"]
+[node name="Cable20" type="MeshInstance3D" parent="Model/Cable"]
 position = Vector3(-0.165, 0.12, -0.08)
 rotation = Vector3(0.7336, 2.1588, 0)
 material_override = SubResource("black")
